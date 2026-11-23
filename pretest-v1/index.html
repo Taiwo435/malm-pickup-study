@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3b57">
+<title>MALM · Bedroom shop</title>
+<style>
+:root{
+  --navy:#0c3b57; --navy-2:#12384a; --ink:#14303f; --muted:#51656f;
+  --yellow:#f9d35c; --yellow-d:#e8bd35; --blue:#0a5a86; --line:#d9dfe2;
+  --bg:#f9f9f6; --card:#fff; --wash:#eef2f0; --warn-bg:#fdecc8; --warn-line:#e6c36a;
+  --ok:#1f7a4d; --ok-bg:#dcebe1; --bad:#9a4a0f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:10px 14px;z-index:20}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #1b6fb5;outline-offset:2px;border-radius:4px}
+
+/* header */
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;background:var(--yellow);border-radius:5px;display:grid;place-items:center;font-weight:800;font-size:25px;letter-spacing:-.04em;color:var(--ink)}
+.brand b{display:block;font-size:16px;letter-spacing:-.02em;line-height:1.1}
+.brand small{color:var(--muted);font-size:11.5px}
+.top-r{display:flex;gap:18px;align-items:center;font-size:13px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:600}
+.linkbtn:hover{color:var(--navy)}
+
+/* stepper */
+.steps{background:#eff2ee;border-bottom:1px solid var(--line)}
+.steps ol{max-width:1080px;margin:0 auto;padding:10px 24px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);font-weight:600}
+.steps li{display:flex;align-items:center;gap:14px}
+.steps li:not(:last-child)::after{content:"\203A";color:#8a979d;font-weight:400}
+.steps li[aria-current="step"]{color:var(--ink)}
+.steps li[aria-current="step"]::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:-8px}
+
+main{max-width:1080px;margin:0 auto;padding:28px 24px 56px}
+main:focus{outline:none}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--blue);margin:0 0 6px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.02;letter-spacing:-.045em;margin:0 0 10px;font-weight:800}
+h1:focus{outline:none}
+.lede{color:var(--muted);margin:0 0 22px;max-width:560px}
+h2{font-size:20px;letter-spacing:-.03em;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 2px}
+
+/* S1 */
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--navy);border-radius:10px;overflow:hidden;min-height:320px}
+.hero-t{padding:40px 42px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.hero-t .eyebrow{color:var(--yellow);margin-bottom:14px}
+.hero-t h1{color:#fff;margin-bottom:16px}
+.hero-t p{margin:0;max-width:300px;color:#e7eef2}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.shop-head{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 12px}
+.shop-head h2{font-size:28px;letter-spacing:-.04em;margin:0}
+.shop-head span{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{display:grid;grid-template-columns:42% 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 18px 14px;align-items:center}
+.pcard img{width:100%;display:block}
+.pcard .k{font-size:10.5px;letter-spacing:.12em;font-weight:800;color:var(--muted);text-transform:uppercase}
+.pcard h3{font-size:19px;letter-spacing:-.03em;margin:4px 0 6px}
+.pcard p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.pcard .linkbtn{font-size:14.5px}
+
+/* panels */
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.summary{background:var(--navy-2);color:#fff;border-radius:12px;padding:22px 22px 20px;box-shadow:0 12px 28px rgba(12,59,87,.18)}
+.summary .k{font-size:10.5px;letter-spacing:.14em;font-weight:800;color:#a9c3d1;text-transform:uppercase;margin:0}
+.summary h2{color:#fff;font-size:19px;margin:2px 0 14px}
+.sitem{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid #35586b;margin-bottom:12px}
+.sitem .th{width:64px;height:52px;border-radius:6px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.sitem .th img{width:100%;height:100%;object-fit:contain}
+.sitem b{display:block;font-size:14px}
+.sitem span{font-size:12px;color:#c3d6df}
+.rows{margin:0;padding:0;list-style:none;font-size:13px}
+.rows li{display:flex;justify-content:space-between;padding:4px 0}
+.rows .tot{border-top:1px solid #35586b;margin-top:8px;padding-top:12px;font-weight:800;font-size:15px}
+.fine{font-size:11.5px;color:#b6cbd6;margin:12px 0 0}
+
+/* form bits */
+.label{font-weight:700;font-size:14px;margin:0 0 8px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt .box{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;transition:border-color .12s,background .12s}
+.opt input:checked + .box{border:2px solid var(--blue);background:#eef5f9;padding:11px 13px}
+.opt input:focus-visible + .box{outline:3px solid #1b6fb5;outline-offset:2px}
+.opt .radio{width:16px;height:16px;border-radius:50%;border:1.5px solid #7a8a92;flex:none;display:grid;place-items:center;background:#fff}
+.opt input:checked + .box .radio{border-color:var(--blue)}
+.opt input:checked + .box .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.opt .t{flex:1}
+.opt .t b{display:block;font-size:14px}
+.opt .t small{color:var(--muted);font-size:12px}
+.opt .pr{font-weight:700;font-size:13px}
+.pill .box{border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;gap:8px}
+.pill input:checked + .box{padding:6px 13px}
+.swatch{width:12px;height:12px;border-radius:50%;border:1px solid #9aa7ad;display:inline-block}
+.sw-white{background:#fff}.sw-oak{background:#c3a174;border-color:#c3a174}
+.stack{display:grid;gap:10px}
+.note{border-left:3px solid #4f7b8f;background:var(--wash);padding:9px 12px;font-size:13px;margin:12px 0;border-radius:0 4px 4px 0}
+.cfg-top{display:flex;gap:22px;align-items:center;margin-bottom:20px}
+.cfg-top img{width:130px;flex:none}
+.btn{display:inline-block;background:var(--yellow);border:1px solid var(--yellow-d);color:var(--ink);font:700 14px/1 inherit;font-family:inherit;padding:13px 18px;border-radius:5px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#f4c83f}
+.btn[aria-disabled="true"]{background:#eee8d2;border-color:#e2dab9;color:#8a8672;cursor:not-allowed}
+.btn.sec{background:#eef5f9;border-color:#a9c4d4;font-weight:600}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.hint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
+/* S3 / S7 */
+.panel h2.big{font-size:28px;letter-spacing:-.04em;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.panel h2.big .linkbtn{font-size:13px}
+.bagitem{display:flex;gap:14px;align-items:center}
+.bagitem .th{width:70px;height:56px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;flex:none;overflow:hidden}
+.bagitem .th img{width:100%;height:100%;object-fit:contain}
+.bagitem b{font-size:16px;display:block;letter-spacing:-.02em}
+.bagitem span{display:block;font-size:12.5px;color:var(--muted)}
+.rv{padding:14px 0;border-bottom:1px solid var(--line)}
+.rv:last-of-type{border-bottom:0}
+.rv-h{display:flex;justify-content:space-between;align-items:baseline}
+.rv-h h3{font-size:15px}
+.rv-h .linkbtn{font-size:12.5px}
+.rv p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* S5 */
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.warn h2{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-.04em;margin:0 0 12px}
+.warn .bang{width:26px;height:26px;border-radius:50%;background:#e6c36a;color:#7a4b00;display:grid;place-items:center;font-size:15px;font-weight:800}
+.stk{display:flex;justify-content:space-between;border-top:1px solid #e6cf92;padding:7px 0;font-size:13px}
+.stk b.av{color:var(--ok)} .stk b.un{color:var(--bad)}
+.panel.alt h2{font-size:24px;letter-spacing:-.04em}
+.panel.alt p{font-size:13px;color:var(--muted);margin:6px 0 16px}
+
+/* S4 stores */
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.store .box{display:block;padding:16px}
+.store .radio{margin-bottom:12px}
+.store b{display:block;font-size:15px}
+.store small{font-size:12px;color:var(--muted)}
+.pstore{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.pstore .k{font-size:10.5px;letter-spacing:.12em;font-weight:800;color:var(--muted);text-transform:uppercase;margin:0}
+.pstore h2{font-size:28px;letter-spacing:-.04em;margin:0}
+.pstore p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* S8 */
+.done{display:flex;align-items:center;gap:12px;background:var(--ok-bg);border:1px solid #b9d5c5;border-radius:12px;padding:18px 22px;margin-bottom:16px}
+.done .tick{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;flex:none}
+.done h2{font-size:26px;letter-spacing:-.04em;margin:0}
+.done p{margin:0;font-size:12.5px;color:var(--muted)}
+
+footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .hero,.cards,.grid,.stores{grid-template-columns:1fr}
+  .hero img{height:220px;order:-1}
+  .hero-t{padding:28px}
+  .top-in{padding:10px 16px} main{padding:20px 16px 40px}
+  .steps ol{padding:10px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to shopping</a>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M.</div>
+      <div><b>Bedroom shop</b><small>IKEA redesign study</small></div>
+    </div>
+    <div class="top-r">
+      <span id="bagStatus" aria-live="polite">Bag empty</span>
+      <button type="button" class="linkbtn" id="restart">Restart demo</button>
+    </div>
+  </div>
+</header>
+<nav class="steps" aria-label="Progress"><ol id="steps"></ol></nav>
+<main id="content" tabindex="-1"></main>
+<footer>
+  <span>CSE 463 · Pre-test version 1</span>
+  <span>Simulated shopping experience · Product photography by IKEA</span>
+</footer>
+<div id="announce" class="skip" style="position:absolute;left:-9999px" aria-live="polite" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- data ---------- */
+var FRAME = 249, TAX = 0.08;
+var FINISH = {
+  white:{label:"White", img:"assets/malm-white.jpg", frame:"White frame & center beam"},
+  oak:{label:"Oak veneer", img:"assets/malm-oak.jpg", frame:"Oak veneer frame & center beam"}
+};
+var BASE = {
+  luroy:{name:"LURÖY", price:50, desc:"Curved wood slats for your mattress.", included:"Frame, center beam and LURÖY slats included. Mattress sold separately.", line:"LURÖY slatted base"},
+  lonset:{name:"LÖNSET", price:120, desc:"Slats with comfort zones and a support frame.", included:"Frame, center beam and LÖNSET slats included. Mattress sold separately.", line:"LÖNSET slatted base"},
+  none:{name:"No slatted base", price:0, desc:"Choose only if you already own compatible support.", included:"Frame and center beam only. No mattress support is included, so use this only if you already own compatible slats. Mattress sold separately.", line:"No slatted base"}
+};
+var STORES = {
+  tempe:{name:"IKEA Tempe", addr:"2110 West IKEA Way, Tempe, AZ 85284"},
+  phoenix:{name:"IKEA Phoenix", addr:"4643 East Cactus Road, Phoenix, AZ 85032"}
+};
+var WINDOWS = {am:"10:00 AM – noon", pm:"2:00 PM – 4:00 PM"};
+var DATE = "Saturday, November 28";
+var STEPS = ["Find a bed","Configure","Bag","Pickup","Review","Confirmed"];
+var STEP_OF = {s1:0,s2:1,s3:2,s4:3,s5:3,s6:3,s7:4,s8:5};
+var KEY = "malm-pretest-v1-state";
+
+/* ---------- state ---------- */
+function fresh(){
+  return {bag:null, draft:null, editFrom:null, store:"tempe", stock:null, win:null, from7:false, order:null};
+}
+var S = load();
+function load(){ try{ var j = sessionStorage.getItem(KEY); if(j) return Object.assign(fresh(), JSON.parse(j)); }catch(e){} return fresh(); }
+function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function money(n){return "$"+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function totals(item){
+  var base = BASE[item.base].price, sub = FRAME + base, tax = Math.round(sub*TAX*100)/100;
+  return {frame:FRAME, base:base, tax:tax, total:Math.round((sub+tax)*100)/100};
+}
+function go(r){ if(location.hash==="#"+r){render();} else location.hash = r; }
+function sameBed(a,b){return a&&b&&a.finish===b.finish&&a.base===b.base}
+function stockFor(store, item){
+  /* simulated inventory: Tempe has no LURÖY base for either finish */
+  return (store==="tempe" && item.base==="luroy") ? "short" : "ok";
+}
+function invalidateStock(){ S.stock=null; S.win=null; }
+
+/* ---------- route guard ---------- */
+function allowed(r){
+  switch(r){
+    case "s1": case "s2": return r;
+    case "s3": case "s4": return S.bag? r : "s1";
+    case "s5": return (S.bag && S.stock && S.stock.status==="short")? r : (S.bag? "s4":"s1");
+    case "s6": return (S.bag && S.stock && S.stock.status==="ok")? r : (S.bag? "s4":"s1");
+    case "s7": return (S.bag && S.stock && S.stock.status==="ok" && S.win)? r : (S.bag && S.stock && S.stock.status==="ok" ? "s6" : (S.bag?"s4":"s1"));
+    case "s8": return S.order? r : (S.bag? "s3":"s1");
+  }
+  return "s1";
+}
+
+/* ---------- shared pieces ---------- */
+function summary(item){
+  var t = totals(item), f = FINISH[item.finish], b = BASE[item.base];
+  var baseRow = item.base==="none" ? "No slatted base" : b.line;
+  return '<aside class="summary" aria-label="Order summary">'+
+    '<p class="k">Order summary</p><h2>Your bed, itemized</h2>'+
+    '<div class="sitem"><div class="th"><img src="'+f.img+'" alt=""></div><div><b>MALM bed frame</b><span>Queen · '+f.label+'</span></div></div>'+
+    '<ul class="rows">'+
+      '<li><span>Frame &amp; center beam</span><span>'+money(t.frame)+'</span></li>'+
+      '<li><span>'+baseRow+'</span><span>'+money(t.base)+'</span></li>'+
+      '<li><span>Pickup</span><span>Free</span></li>'+
+      '<li><span>Estimated tax (8%)</span><span>'+money(t.tax)+'</span></li>'+
+      '<li class="tot"><span>Estimated total</span><span>'+money(t.total)+'</span></li>'+
+    '</ul><p class="fine">Demo prices and tax. Quantity 1.</p></aside>';
+}
+function bedLine(item){ return "MALM queen · "+FINISH[item.finish].label; }
+
+/* ---------- views ---------- */
+var V = {};
+
+V.s1 = function(){
+  return '<div class="hero"><div class="hero-t"><p class="eyebrow">S1 / Bedroom collection</p><h1 tabindex="-1">Queen bed frames.</h1>'+
+    '<p>Explore two finishes of the MALM. Build a bed around the queen mattress you already own.</p></div>'+
+    '<img src="assets/hero.jpg" alt="A white MALM bed in a bedroom with sage bedding"></div>'+
+    '<div class="shop-head"><h2>Shop MALM by finish</h2><span>2 finishes · Queen size</span></div>'+
+    '<div class="cards">'+ ["white","oak"].map(function(k){ var f=FINISH[k];
+      return '<article class="pcard"><img src="'+f.img+'" alt="MALM queen bed frame, '+f.label.toLowerCase()+'">'+
+        '<div><div class="k">MALM · Queen</div><h3>'+f.label+'</h3><p>From $249.00 · frame only</p>'+
+        '<button type="button" class="linkbtn" data-act="pick" data-finish="'+k+'">Configure '+f.label.toLowerCase()+' bed →</button></div></article>';
+    }).join("")+'</div>';
+};
+
+V.s2 = function(){
+  var d = S.draft, f = FINISH[d.finish], b = BASE[d.base], editing = !!S.editFrom;
+  var item = {finish:d.finish, base:d.base};
+  var finishOpts = ["white","oak"].map(function(k){
+    return '<label class="opt pill"><input type="radio" name="finish" value="'+k+'"'+(d.finish===k?' checked':'')+'><span class="box"><span class="swatch sw-'+k+'"></span>'+FINISH[k].label+'</span></label>';
+  }).join("");
+  var baseOpts = ["luroy","lonset","none"].map(function(k){ var o=BASE[k];
+    return '<label class="opt"><input type="radio" name="base" value="'+k+'"'+(d.base===k?' checked':'')+'><span class="box"><span class="radio"></span><span class="t"><b>'+o.name+'</b><small>'+o.desc+'</small></span><span class="pr">+'+money(o.price)+'</span></span></label>';
+  }).join("");
+  return '<p class="eyebrow">S2 / Configure</p><h1 tabindex="-1">Configure your MALM bed</h1>'+
+    '<p class="lede">Choose a finish and the support that goes under your queen mattress.</p>'+
+    '<div class="grid"><section class="panel" aria-label="Bed options">'+
+      '<div class="cfg-top"><img src="'+f.img+'" alt=""><fieldset style="border:0;padding:0;margin:0"><legend class="label">Finish</legend><div class="pills">'+finishOpts+'</div></fieldset></div>'+
+      '<fieldset style="border:0;padding:0;margin:0"><legend class="label">Slatted bed base</legend><div class="stack">'+baseOpts+'</div></fieldset>'+
+      '<div class="note" id="incl" aria-live="polite">'+b.included+'</div>'+
+      '<div class="actions"><button type="button" class="btn" data-act="addbed">'+(editing?'Save bed changes':'Add MALM bed to bag')+'</button>'+
+      (editing?'<button type="button" class="linkbtn" data-act="cancelEdit">Cancel</button>':'<button type="button" class="linkbtn" data-act="toS1">Back to beds</button>')+'</div>'+
+    '</section>'+summary(item)+'</div>';
+};
+
+V.s3 = function(){
+  var it = S.bag, f = FINISH[it.finish], b = BASE[it.base];
+  return '<p class="eyebrow">S3 / Shopping bag</p><h1 tabindex="-1">Your shopping bag</h1>'+
+    '<p class="lede">Check the finish and mattress support before choosing a pickup store.</p>'+
+    '<div class="grid"><section class="panel" aria-label="Bag">'+
+      '<h2 class="big">1 item <button type="button" class="linkbtn" data-act="editbed" data-from="s3">Edit bed</button></h2>'+
+      '<div class="bagitem"><div class="th"><img src="'+f.img+'" alt=""></div><div><b>MALM bed frame</b><span>Queen · '+f.label+'</span><span>'+(it.base==="none"?'No slatted base':b.line)+'</span></div></div>'+
+      '<div class="note">'+b.included+'</div>'+
+      '<div class="actions"><button type="button" class="btn" data-act="toS4">Choose pickup store</button></div>'+
+    '</section>'+summary(it)+'</div>';
+};
+
+V.s4 = function(){
+  var it = S.bag;
+  var opts = ["tempe","phoenix"].map(function(k){ var s=STORES[k];
+    return '<label class="opt store"><input type="radio" name="store" value="'+k+'"'+(S.store===k?' checked':'')+'><span class="box"><span class="radio"></span><span><b>'+s.name+'</b><small>'+s.addr+'</small></span></span></label>';
+  }).join("");
+  return '<p class="eyebrow">S4 / Pickup store</p><h1 tabindex="-1">Choose a pickup store</h1>'+
+    '<p class="lede">Check whether one store can supply every component for Saturday, November 28.</p>'+
+    '<div class="grid"><section class="panel" aria-label="Stores"><h2>Phoenix area stores</h2>'+
+      '<fieldset style="border:0;padding:0;margin:12px 0 0"><legend class="skip">Pickup store</legend><div class="stores">'+opts+'</div></fieldset>'+
+      '<p class="hint">Availability is checked for your selected frame and base together.</p>'+
+      '<div class="actions"><button type="button" class="btn" data-act="check">Check pickup availability</button><button type="button" class="linkbtn" data-act="toS3">Back to bag</button></div>'+
+    '</section>'+summary(it)+'</div>';
+};
+
+V.s5 = function(){
+  var it = S.bag, f = FINISH[it.finish], b = BASE[it.base];
+  var st = STORES[S.store];
+  return '<p class="eyebrow">S5 / Pickup issue</p><h1 tabindex="-1">One part is out of stock</h1>'+
+    '<p class="lede">'+st.name+' can’t supply your complete bed for Saturday pickup.</p>'+
+    '<div class="grid"><div>'+
+      '<section class="warn" role="alert"><h2><span class="bang" aria-hidden="true">!</span>Tempe pickup issue</h2>'+
+        '<div class="stk"><span>'+f.frame.replace("&","&amp;")+'</span><b class="av">Available</b></div>'+
+        '<div class="stk"><span>'+b.line+'</span><b class="un">Unavailable</b></div></section>'+
+      '<section class="panel alt"><h2>Pick up the same bed in Phoenix</h2>'+
+        '<p>All selected parts are available at '+STORES.phoenix.addr+'. The finish, base and price stay the same. Choose a time next.</p>'+
+        '<div class="actions" style="margin-top:0"><button type="button" class="btn" data-act="usePhoenix">Use Phoenix pickup</button><button type="button" class="linkbtn" data-act="editbed" data-from="s5">Change bed configuration</button></div>'+
+        '<div class="actions" style="margin-top:14px"><button type="button" class="linkbtn" data-act="toS4">Back to stores</button></div>'+
+      '</section></div>'+summary(it)+'</div>';
+};
+
+V.s6 = function(){
+  var it = S.bag, st = STORES[S.store];
+  var opts = ["am","pm"].map(function(k){
+    return '<label class="opt"><input type="radio" name="win" value="'+k+'"'+(S.win===k?' checked':'')+'><span class="box"><span class="radio"></span><span class="t"><b>'+WINDOWS[k]+'</b></span><span class="pr">Free</span></span></label>';
+  }).join("");
+  var ok = !!S.win;
+  return '<p class="eyebrow">S6 / Pickup time</p><h1 tabindex="-1">Choose a pickup time</h1>'+
+    '<p class="lede">All selected components are available at '+st.name+'.</p>'+
+    '<div class="grid"><section class="panel" aria-label="Pickup time">'+
+      '<div class="pstore"><div><p class="k">Pickup store</p><h2>'+st.name+'</h2><p>'+st.addr+'</p></div><button type="button" class="linkbtn" data-act="changeStore">Change store</button></div>'+
+      '<fieldset style="border:0;padding:0;margin:0"><legend class="label">'+DATE+'</legend><div class="stack">'+opts+'</div></fieldset>'+
+      '<div class="actions"><button type="button" class="btn" id="reviewBtn" data-act="toS7" aria-disabled="'+(ok?'false':'true')+'" aria-describedby="winHint">Review order</button></div>'+
+      '<p class="hint" id="winHint">'+(ok?'':'Choose a pickup window to review your order.')+'</p>'+
+    '</section>'+summary(it)+'</div>';
+};
+
+V.s7 = function(){
+  var it = S.bag, st = STORES[S.store], b = BASE[it.base];
+  return '<p class="eyebrow">S7 / Review order</p><h1 tabindex="-1">Review your order</h1>'+
+    '<p class="lede">Check your bed, pickup details and total before confirming the simulated purchase.</p>'+
+    '<div class="grid"><section class="panel" aria-label="Order review">'+
+      '<div class="rv"><div class="rv-h"><h3>Your bed</h3><button type="button" class="linkbtn" data-act="editbed" data-from="s7">Edit bed</button></div>'+
+        '<p>'+bedLine(it)+'<br>'+b.included+'</p></div>'+
+      '<div class="rv"><div class="rv-h"><h3>Pickup store</h3><button type="button" class="linkbtn" data-act="changeStore">Change store</button></div>'+
+        '<p>'+st.name+'<br>'+st.addr+'</p></div>'+
+      '<div class="rv"><div class="rv-h"><h3>Pickup window</h3><button type="button" class="linkbtn" data-act="changeTime">Change time</button></div>'+
+        '<p>'+DATE+' · '+WINDOWS[S.win]+'</p></div>'+
+      '<div class="actions"><button type="button" class="btn" data-act="confirm">Confirm simulated order</button></div>'+
+      '<p class="hint">This class prototype collects no payment or personal details.</p>'+
+    '</section>'+summary(it)+'</div>';
+};
+
+V.s8 = function(){
+  var it = S.bag, st = STORES[S.store], b = BASE[it.base];
+  return '<p class="eyebrow">S8 / Confirmation</p><h1 tabindex="-1">Your demo order is confirmed.</h1>'+
+    '<div class="grid" style="margin-top:20px"><div>'+
+      '<section class="done"><span class="tick" aria-hidden="true">✓</span><div><h2>Order '+esc(S.order)+'</h2><p>Simulation complete. No payment was taken.</p></div></section>'+
+      '<section class="panel"><div class="rv"><div class="rv-h"><h3>Pickup</h3></div><p>'+st.name+' · '+DATE+'<br>'+WINDOWS[S.win]+' · '+st.addr+'</p></div>'+
+        '<div class="rv"><div class="rv-h"><h3>Your bed</h3></div><p>'+bedLine(it)+'<br>'+b.included+'</p></div>'+
+        '<div class="actions"><button type="button" class="btn sec" data-act="restart">Start a new demo</button></div></section>'+
+    '</div>'+summary(it)+'</div>';
+};
+
+/* ---------- render ---------- */
+var firstRender = true;
+function render(){
+  var raw = (location.hash||"#s1").replace("#","").toLowerCase();
+  var r = allowed(/^s[1-8]$/.test(raw)?raw:"s1");
+  if(r!==raw){ location.replace("#"+r); return; }
+  if(r==="s2" && !S.draft){ S.draft = {finish:"white", base:"luroy"}; S.editFrom=null; save(); }
+  var main = $("#content");
+  main.innerHTML = V[r]();
+  document.title = "MALM · "+({s1:"Find a bed",s2:"Configure",s3:"Bag",s4:"Pickup store",s5:"Pickup issue",s6:"Pickup time",s7:"Review",s8:"Confirmed"}[r])+" · Bedroom shop";
+  /* header + stepper */
+  $("#bagStatus").textContent = S.order ? "Order confirmed" : (S.bag ? "1 bed in bag" : "Bag empty");
+  $("#steps").innerHTML = STEPS.map(function(n,i){ return '<li'+(i===STEP_OF[r]?' aria-current="step"':'')+'>'+n+'</li>'; }).join("");
+  /* focus: move to the new screen's heading for keyboard/screen-reader users */
+  if(!firstRender){ var h=$("h1",main); if(h){ h.focus(); } window.scrollTo(0,0); $("#announce").textContent = $("h1",main).textContent; }
+  firstRender=false;
+}
+
+/* ---------- actions ---------- */
+var actions = {
+  pick:function(el){ S.draft={finish:el.dataset.finish, base:"luroy"}; S.editFrom=null; save(); go("s2"); },
+  toS1:function(){ S.draft=null; save(); go("s1"); },
+  addbed:function(){
+    var d=S.draft, changed=!sameBed(S.bag,d);
+    var wasEdit=S.editFrom;
+    S.bag={finish:d.finish, base:d.base}; S.draft=null; S.editFrom=null;
+    if(!wasEdit){ invalidateStock(); save(); go("s3"); return; }
+    if(changed){ invalidateStock(); save(); go(wasEdit==="s3"?"s3":"s4"); } /* changed bed: recheck stock (or return to bag) */
+    else { save(); go(wasEdit); }
+  },
+  cancelEdit:function(){ var back=S.editFrom||"s3"; S.draft=null; S.editFrom=null; save(); go(back); },
+  editbed:function(el){ S.draft={finish:S.bag.finish, base:S.bag.base}; S.editFrom=el.dataset.from; save(); go("s2"); },
+  toS3:function(){ go("s3"); },
+  toS4:function(){ go("s4"); },
+  check:function(){
+    var sel = $('input[name="store"]:checked'); if(sel) S.store=sel.value;
+    S.win=null;
+    var status = stockFor(S.store, S.bag);
+    S.stock={store:S.store, status:status}; save();
+    go(status==="ok"?"s6":"s5");
+  },
+  usePhoenix:function(){ S.store="phoenix"; S.win=null; S.stock={store:"phoenix", status:stockFor("phoenix",S.bag)}; save(); go("s6"); },
+  changeStore:function(){ invalidateStock(); save(); go("s4"); },
+  changeTime:function(){ go("s6"); },
+  toS7:function(el){ if(el.getAttribute("aria-disabled")==="true"){ var w=$('input[name="win"]'); if(w) w.focus(); return; } go("s7"); },
+  confirm:function(){
+    var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", id="";
+    for(var i=0;i<5;i++) id+=c[Math.floor(Math.random()*c.length)];
+    S.order="DEMO-"+id; save(); go("s8");
+  },
+  restart:function(){ S=fresh(); save(); go("s1"); }
+};
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]"); if(!el) return;
+  var fn=actions[el.dataset.act]; if(fn){ e.preventDefault(); fn(el); }
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.name==="finish"||t.name==="base"){
+    if(t.name==="finish") S.draft.finish=t.value; else S.draft.base=t.value;
+    save(); render2();
+  } else if(t.name==="store"){ S.store=t.value; save(); }
+  else if(t.name==="win"){
+    S.win=t.value; save();
+    var b=$("#reviewBtn"); if(b){ b.setAttribute("aria-disabled","false"); $("#winHint").textContent=""; }
+  }
+});
+/* re-render S2 in place so the summary/total/note update immediately, keeping focus on the changed control */
+function render2(){
+  var name=document.activeElement && document.activeElement.name, val=document.activeElement && document.activeElement.value;
+  $("#content").innerHTML = V.s2();
+  var back = name && $('input[name="'+name+'"][value="'+val+'"]'); if(back) back.focus();
+}
+$("#restart").addEventListener("click",actions.restart);
+window.addEventListener("hashchange",render);
+render();
+})();
+</script>
+</body>
+</html>
